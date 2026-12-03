@@ -1,10 +1,34 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>My First Website</title>
+<title>Agape's Fun Facts</title>
+<style>
+body { text-align: center; font-family: Arial; background: #fff0f5; padding: 40px; }
+h1 { color: #ff1493; }
+button { background: #ff1493; color: white; border: none; padding: 15px 25px; font-size: 18px; border-radius: 10px; }
+#fact { font-size: 22px; margin-top: 30px; background: white; padding: 20px; border-radius: 10px; }
+</style>
 </head>
 <body>
-<h1>Hello, I am Agape Uchechi!</h1>
+<h1>Hello, I am Agape Uchechi! 💖</h1>
 <p>This is my first website.</p>
+<h2>Click for a Fun Fact! 👇</h2>
+<button onclick="newFact()">Show Me A Fun Fact</button>
+<p id="fact">Click the button to see a fun fact!</p>
+<script>
+let facts = [
+"Honey never goes bad!",
+"Bananas are berries, but strawberries are not!",
+"Octopuses have three hearts!",
+"A group of flamingos is called a flamboyance!",
+"Hot water can freeze faster than cold water!",
+"Sharks existed before trees!",
+"Your nose can remember 50,000 different smells!"
+];
+function newFact() {
+let random = Math.floor(Math.random() * facts.length);
+document.getElementById("fact").innerHTML = facts[random];
+}
+</script>
 </body>
 </html>
