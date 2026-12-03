@@ -1,34 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Agape's Fun Facts</title>
+<title>Agape's Fun World</title>
 <style>
-body { text-align: center; font-family: Arial; background: #fff0f5; padding: 40px; }
+body { font-family: Arial; text-align: center; background: #fff0f5; padding: 20px; }
 h1 { color: #ff1493; }
-button { background: #; color: white; border: none; padding: 15px 25px; font-size: 18px; border-radius: 10px; }
-#fact { font-size: 22px; margin-top: 30px; background: white; padding: 20px; border-radius: 10px; }
+button { background: #ff69b4; color: white; border: none; padding: 10px 14px; margin: 4px; border-radius: 20px; font-size: 15px; }
+button.active { background: #ff1493; }
+.card { background: white; padding: 20px; border-radius: 20px; margin: 20px auto; max-width: 420px; }
 </style>
 </head>
 <body>
-<h1>Hello, I am Agape Uchechi! 💖</h1>
-<p>This is my first website.</p>
-<h2>Click for a Fun Fact! 👇</h2>
-<button onclick="newFact()">Show Me A Fun Fact</button>
-<p id="fact">Click the button to see a fun fact!</p>
+<h1>🌸 Agape's Fun World 🌸</h1>
+<p>Tap a menu!</p>
+<button id="b1" class="active" onclick="showTab(0)">Fun Facts</button>
+<button id="b2" onclick="showTab(1)">Good News 💛</button>
+<button id="b3" onclick="showTab(2)">Makeup 💄</button>
+<button id="b4" onclick="showTab(3)">Mortar & Pestle</button>
+<button id="b5" onclick="showTab(4)">Deer 🦌</button>
+<div class="card">
+<p id="text" style="font-size:20px;">Bananas are berries, but strawberries are NOT!</p>
+<button onclick="nextOne()">Next ➡️</button>
+</div>
 <script>
-let facts = [
-"Honey never goes bad!",
-"Bananas are berries, but strawberries are not!",
-"Octopuses have three hearts!",
-"A group of flamingos is called a flamboyance!",
-"Hot water can freeze faster than cold water!",
-"Sharks existed before trees!",
-"Your nose can remember 50,000 different smells!"
+let lists = [
+["Bananas are berries, but strawberries are NOT!","Honey never goes bad!","Octopuses have 3 hearts!"],
+["Someone just won a scholarship today! 🎓","A lost dog found its way home! 🐶","Scientists planted 1 million new trees! 🌳"],
+["Makeup was used in Egypt over 4000 years ago! 💄","Lipstick was once made from crushed bugs!"],
+["Mortar and pestle is one of the oldest tools!","Mama uses it to pound yam and pepper!"],
+["Deer can run up to 40 km per hour! 🦌","Baby deer are called fawns!","Male deer grow new antlers every year!"]
 ];
-function newFact() {
-let random = Math.floor(Math.random() * facts.length);
-document.getElementById("fact").innerHTML = facts[random];
-}
+let tab = 0; let i = 0;
+function showTab(n){ tab=n; i=0; document.getElementById("text").innerHTML=lists[tab][0]; for(let k=1;k<=5;k++){ document.getElementById("b"+k).className = (k==n+1?"active":""); } }
+function nextOne(){ i++; if(i>=lists[tab].length) i=0; document.getElementById("text").innerHTML=lists[tab][i]; }
 </script>
 </body>
 </html>
